@@ -6,3 +6,5 @@ node_modules/
 *.mp3
 *.wav
 _*.json
+brand/identity/build/html/
+brand/identity/build/manifest.json
