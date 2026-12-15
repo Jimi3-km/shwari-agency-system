@@ -1,0 +1,36 @@
+{
+ "scenes": [
+  {
+   "kicker": "Your ad video shows",
+   "lines": [
+    "Your",
+    "product."
+   ],
+   "len": 2.4
+  },
+  {
+   "lines": [
+    "Your",
+    "price."
+   ],
+   "len": 2.2
+  },
+  {
+   "lines": [
+    "One clear",
+    "next step."
+   ],
+   "hi": [
+    1
+   ],
+   "sub": "Made to your liking, before you pay.",
+   "len": 3.4
+  }
+ ],
+ "end": {
+  "len": 3.4,
+  "tag": "Ads that get answered.",
+  "cta": "Book a free 20-minute setup call",
+  "url": "ai.tryavora.space/b/shwari"
+ }
+}

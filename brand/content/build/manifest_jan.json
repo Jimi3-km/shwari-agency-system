@@ -1,0 +1,38 @@
+[
+ {
+  "html": "html_jan/j01-happy-new-year.html",
+  "out": "../january-2027/images/j01-happy-new-year.jpg",
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "html": "html_jan/j03-do-i-need-a-website.html",
+  "out": "../january-2027/images/j03-do-i-need-a-website.jpg",
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "html": "html_jan/j04-your-monday.html",
+  "out": "../january-2027/images/j04-your-monday.jpg",
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "html": "html_jan/j06-what-a-good-ad-has.html",
+  "out": "../january-2027/images/j06-what-a-good-ad-has.jpg",
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "html": "html_jan/j08-order-to-receipt.html",
+  "out": "../january-2027/images/j08-order-to-receipt.jpg",
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "html": "html_jan/j10-free-setup-call.html",
+  "out": "../january-2027/images/j10-free-setup-call.jpg",
+  "w": 1080,
+  "h": 1350
+ }
+]

@@ -1,0 +1,40 @@
+{
+ "scenes": [
+  {
+   "kicker": "Without help",
+   "lines": [
+    "You answer",
+    "every message."
+   ],
+   "len": 3.0
+  },
+  {
+   "kicker": "With Shwari",
+   "lines": [
+    "Agents take",
+    "the first reply."
+   ],
+   "hi": [
+    1
+   ],
+   "len": 3.0
+  },
+  {
+   "lines": [
+    "You step in",
+    "when it matters."
+   ],
+   "hi": [
+    1
+   ],
+   "sub": "And you confirm every payment.",
+   "len": 3.2
+  }
+ ],
+ "end": {
+  "len": 3.4,
+  "tag": "Ads that get answered.",
+  "cta": "Book a free 20-minute setup call",
+  "url": "ai.tryavora.space/b/shwari"
+ }
+}

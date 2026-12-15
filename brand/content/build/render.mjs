@@ -11,7 +11,7 @@ const require = createRequire(join(here, '../../../tools/leadgen/'));
 const puppeteer = require('puppeteer-core');
 const cacheDir = join(os.homedir(), '.cache/puppeteer/chrome');
 const chrome = process.env.CHROME || (() => { const v = readdirSync(cacheDir).sort().pop(); return join(cacheDir, v, 'chrome-win64/chrome.exe'); })();
-const manifest = JSON.parse(readFileSync(join(here, 'manifest.json'), 'utf8'));
+const manifest = JSON.parse(readFileSync(join(here, process.env.MANIFEST || 'manifest.json'), 'utf8'));
 
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox', '--allow-file-access-from-files'] });
 const page = await browser.newPage();

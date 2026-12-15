@@ -1,0 +1,41 @@
+{
+ "scenes": [
+  {
+   "kicker": "1. You set",
+   "lines": [
+    "The",
+    "catalogue."
+   ],
+   "len": 2.4
+  },
+  {
+   "kicker": "2. You can",
+   "lines": [
+    "Take over",
+    "any chat."
+   ],
+   "hi": [
+    1
+   ],
+   "len": 2.6
+  },
+  {
+   "kicker": "3. You confirm",
+   "lines": [
+    "Every",
+    "payment."
+   ],
+   "hi": [
+    1
+   ],
+   "sub": "No agent marks a payment as paid.",
+   "len": 3.2
+  }
+ ],
+ "end": {
+  "len": 3.4,
+  "tag": "Ads that get answered.",
+  "cta": "Book a free 20-minute setup call",
+  "url": "ai.tryavora.space/b/shwari"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "scenes": [
+  {
+   "kicker": "Where customers write",
+   "lines": [
+    "Web chat",
+    "and Telegram."
+   ],
+   "len": 3.0
+  },
+  {
+   "kicker": "With Meta's approval",
+   "lines": [
+    "WhatsApp,",
+    "Instagram,",
+    "Messenger."
+   ],
+   "hi": [
+    2
+   ],
+   "len": 3.6
+  },
+  {
+   "lines": [
+    "One inbox",
+    "for all of it."
+   ],
+   "hi": [
+    1
+   ],
+   "len": 2.8
+  }
+ ],
+ "end": {
+  "len": 3.4,
+  "tag": "Ads that get answered.",
+  "cta": "Book a free 20-minute setup call",
+  "url": "ai.tryavora.space/b/shwari"
+ }
+}
