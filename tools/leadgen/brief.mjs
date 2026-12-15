@@ -6,7 +6,7 @@ import { parse } from '../tracker/csv.mjs';
 const repo = resolve(fileURLToPath(new URL('.', import.meta.url)), '../..');
 const OUT = resolve(process.env.OUTREACH_DIR || join(repo, 'outreach'));
 const sender = existsSync(join(OUT, 'sender.json')) ? JSON.parse(readFileSync(join(OUT, 'sender.json'), 'utf8')) : {};
-const short = t => { let s = t.replace(/\(.*?\)/g, '').split(/[|\-–—,:]/)[0].replace(/\b\d+\s?(ml|oz|g|fl)\b.*/i, '').trim(); const w = s.split(/\s+/); return w.slice(0, 4).join(' '); };
+const short = t => { let s = t.replace(/\(.*?\)/g, '').split(/\s[|\-–—]\s|[|,:]/)[0].replace(/\b\d+\s?(ml|oz|g|fl)\b.*/i, '').trim(); const w = s.split(/\s+/); return w.slice(0, 5).join(' '); };
 const money = (p, cc) => { const n = Math.round(parseFloat(p)); return { sym: cc === 'GB' ? '£' : '$', n, word: cc === 'GB' ? 'pounds' : 'dollars' }; };
 const spokenDomain = d => d.replace(/^www\./, '').replace(/\./g, ' dot ');
 const rows = parse(readFileSync(join(OUT, 'leads.csv'), 'utf8')).rows.filter(r => r.status === 'researched');
