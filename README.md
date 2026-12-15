@@ -43,3 +43,12 @@ The brand is **Shwari**: "Ads that get answered." See `brand/BRAND.md`. To keep 
 
 ## Team
 Everyone logs to one shared dashboard, shwaricloser, identified by their own Claude account. Setup and sharing steps: `docs/SHWARICLOSER.md`.
+
+## Lead generation with no model tokens
+`tools/leadgen/` finds and prepares leads by script:
+1. Get candidate websites from LeadLayer (`search_companies`, Free plan works for country, industry and size) or your own list. Put them in a CSV: `domain,name,industry,city,country`.
+2. `cd tools/leadgen && npm install`, then `node enrich.mjs candidates.csv`. Puppeteer visits each business's own site (robots.txt respected, one at a time) and reads the published email, Shopify products and prices, ad-pixel signals and photos. Qualifies a lead only with a published email, 3+ priced products and an ad pixel.
+3. `node brief.mjs` writes `brief.json` (ad) and `email.json` (draft) per lead. Create `outreach/sender.json` with `{"name","agency","phone","postal"}` first; US emails need your real postal address and stay marked until it is set.
+4. `node render-all.mjs` renders each ad (about 3 minutes each).
+Set `OUTREACH_DIR` to your private outreach folder. A pixel on the site shows tracking is installed, not that an ad is live: emails must not claim they run ads.
+We do not scrape Meta Ad Library or Google Maps in bulk (their terms forbid it); use their official APIs if you need that.
