@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>jimcloser</title>
+<title>shwaricloser</title>
 <meta name="claude:search" content="A shared sales outreach tracker for a small team. Each teammate adds leads, logs emails sent, replies and clients, and sees a team funnel, a per-person scoreboard and an activity feed. Looks like a clean dashboard with KPI tiles, tables and a log. Also called a CRM, pipeline tracker or outreach log.">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#14151f;--mute:#5b6072;--line:#e3e2dc;--acc:#4b3bdb;--ok:#14804a;--bad:#b3261e;--lime:#c8f169}
@@ -18,22 +18,23 @@ button{cursor:pointer}button.p{background:var(--acc);color:#fff;border-color:var
 .bar{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;margin:5px 0}.bar i{display:block;height:13px;border-radius:7px;background:var(--acc);min-width:2px}
 details summary{cursor:pointer;color:var(--acc)}textarea{width:100%;min-height:90px;margin-top:8px}
 </style></head><body><main>
-<h1>jimcloser<small>Shwari team outreach</small></h1>
+<div id="detail" hidden></div><div id="main"><h1>shwaricloser<small>Shwari team outreach</small></h1>
 <p class="sub" id="who">Connecting…</p>
-<div class="note">Every action you take here is saved with your Claude account name, so the team can see who did what. Do not store business phone numbers, email addresses or messages here.</div>
+<div class="note">Every action you take here is saved with your Claude account name, so the team can see who did what. The page stores sample videos and the text of drafted emails, never business email addresses or phone numbers.</div>
 <div class="kpis" id="kpis"></div>
 <h2>Funnel</h2><div class="card" id="funnel"></div>
 <h2>Team</h2><div class="card"><table><thead><tr><th>Teammate</th><th>Leads</th><th>Sent</th><th>Follow-ups</th><th>Replies</th><th>Interested</th><th>Clients</th><th>Last active</th></tr></thead><tbody id="team"></tbody></table></div>
 <h2>Add a lead</h2><div class="card"><div class="row" id="add"></div><p class="sub" id="addmsg" style="margin:8px 0 0"></p>
 <details style="margin-top:10px"><summary>Import from outreach/leads.csv</summary><textarea id="csv" placeholder="Paste the rows of leads.csv here (header row included). Only business, slug, website, category, city, country and status are used; emails stay on your computer."></textarea><div class="row" style="margin-top:6px"><button class="p" id="imp">Import new leads</button><span class="sub" id="impmsg" style="margin:0"></span></div></details></div>
 <h2>Leads</h2><p class="row"><select id="fm"><option value="">All markets</option></select><select id="fo"><option value="">Everyone's leads</option></select><select id="fs"><option value="">Any status</option></select></p>
-<div class="card"><table><thead><tr><th>Business</th><th>Market</th><th>Owner</th><th>Status</th><th>Log</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="card"><table><thead><tr><th>Business</th><th>Market</th><th>Owner</th><th>Status</th><th>Detail</th></tr></thead><tbody id="rows"></tbody></table></div>
 <h2>Activity</h2><div class="card"><table><thead><tr><th>When</th><th>Who</th><th>Lead</th><th>Event</th><th>Note</th></tr></thead><tbody id="feed"></tbody></table></div>
-</main><script>
+</div></main><script>
 const $=id=>document.getElementById(id);
 const el=(t,a,...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(v==null)continue;x==='class'?e.className=v:x.startsWith('on')?e[x]=v:e.setAttribute(x,v)};k.flat().forEach(c=>e.append(c?.nodeType?c:document.createTextNode(c??'')));return e};
 const ST={scouted:'Found',researched:'Researched',built:'Ad built',drafted:'Drafted',sent:'Sent',replied:'Replied',interested:'Interested',declined:'Declined',opted_out:'Opted out',bounced:'Bounced',in_talks:'Call or pilot',client:'Client',lost:'Lost'};
 const EV={sent:['Sent','sent'],followup:['Follow-up'],reply:['Replied','replied'],positive:['Interested','interested'],negative:['Not interested','declined'],opt_out:['Opted out','opted_out'],bounce:['Bounced','bounced'],call:['Call','in_talks'],pilot:['Pilot','in_talks'],won:['Client','client'],lost:['Lost','lost'],note:['Note']};
+const STAGES=['scouted','researched','built','drafted','sent','replied','interested','in_talks','client'];let cur='';
 const MK={KE:'Kenya',US:'US',GB:'UK'},EARLY=['scouted','researched','built','drafted','sent'];
 let db,user,me='',L=[],E=[],P={},got=0;
 const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
@@ -47,6 +48,9 @@ async function logEvent(l,type,note){
   if(s&&(type!=='sent'||EARLY.includes(l.status)))up.status=s;
   await db.doc('leads/'+l.slug).update(up);
 }
+function logButtons(l){const dead=['opted_out','bounced'].includes(l.status),note=el('input',{placeholder:'note (optional)',style:'width:100%;margin-top:6px'});
+  const btn=t=>el('button',{disabled:dead&&t==='sent'?'':null,onclick:async e=>{e.target.disabled=true;try{await logEvent(l,t,note.value.trim());note.value=''}catch(x){alert('Could not save: '+x.message)}e.target.disabled=false}},EV[t][0]);
+  return el('div',0,dead?el('div',{class:'neg'},'Do not email'):'',note,el('div',{class:'ev'},...Object.keys(EV).map(btn)))}
 async function addLead(d){
   const slug=d.slug||slugify(d.business+' '+(d.city||'')),ex=L.find(x=>x.slug===slug);
   if(ex)return{dup:ex};
@@ -54,7 +58,21 @@ async function addLead(d){
   return{ok:1};
 }
 function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x))rows.push(r);const h=rows.shift()||[];return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k.trim(),x[i]||''])))}
-function render(){
+function stepper(l){const i=STAGES.indexOf(l.status),end=i<0;return el('div',{class:'row',style:'gap:6px;margin:10px 0'},...STAGES.map((x,n)=>el('span',{class:'t',style:!end&&n<=i?'background:var(--acc);color:#fff;border-color:var(--acc)':''},ST[x]))
+  ,end?el('span',{class:'t neg'},ST[l.status]||l.status):'')}
+function renderDetail(){const d=$('detail'),m=$('main');if(!cur){d.hidden=true;m.hidden=false;return}m.hidden=true;d.hidden=false;if(d.contains(document.activeElement))return;
+  const back=el('p',0,el('a',{href:'#'},'← All leads')),l=L.find(x=>x.slug===cur);if(!l){d.replaceChildren(back,el('p',0,'Lead not found.'));return}
+  const vid=/^videos\/[a-z0-9-]+\.mp4$/.test(l.video||'')?el('video',{controls:'',playsinline:'',preload:'metadata',src:l.video,style:'width:100%;max-width:270px;max-height:480px;border-radius:12px;background:#000'}):el('p',{class:'sub'},'No sample video attached yet.');
+  const sub=el('input',{placeholder:'Subject',value:l.email_subject||'',style:'width:100%'}),body=el('textarea',{placeholder:'Email text',style:'min-height:200px'});body.value=l.email_body||'';
+  const evs=E.filter(e=>e.slug===l.slug).sort((a,b)=>b.at-a.at);
+  d.replaceChildren(back,el('h1',0,l.business),el('p',{class:'sub'},[l.category,l.city,MK[l.country]||l.country].filter(Boolean).join(' · ')+' · owner '+nm(l.owner)),stepper(l),
+   el('div',{class:'row',style:'align-items:flex-start;gap:16px'},el('div',{style:'flex:0 0 auto'},el('h2',0,'Sample video'),vid),
+    el('div',{style:'flex:1;min-width:260px'},el('h2',0,'Drafted email'),el('div',{class:'card'},l.email_subject?el('div',0,el('b',0,l.email_subject),el('pre',{style:'white-space:pre-wrap;font:inherit;margin:8px 0'},l.email_body||''),el('button',{onclick:async e=>{try{await navigator.clipboard.writeText(l.email_subject+'\n\n'+(l.email_body||''));e.target.textContent='Copied'}catch{e.target.textContent='Copy failed'}}},'Copy'),l.drafted_at?el('span',{class:'sub',style:'margin-left:8px'},'drafted '+ago(l.drafted_at)):''):el('p',{class:'sub'},'No email drafted yet.')),
+     el('details',{style:'margin-top:8px'},el('summary',0,'Edit drafted email text'),sub,body,el('button',{class:'p',onclick:async()=>{if(!sub.value.trim())return;const up={email_subject:sub.value.trim(),email_body:body.value,drafted_at:Date.now(),updated:Date.now()};if(['scouted','researched','built'].includes(l.status))up.status='drafted';await db.doc('leads/'+l.slug).update(up)}},'Save text')))),
+   el('h2',0,'Stage and log'),el('div',{class:'card'},logButtons(l),el('div',{class:'row',style:'margin-top:10px'},el('span',{class:'sub',style:'margin:0'},'Move to stage'),(()=>{const sel=el('select',0,...Object.keys(ST).map(k=>new Option(ST[k],k)));sel.value=l.status;sel.onchange=async()=>{await db.doc('leads/'+l.slug).update({status:sel.value,updated:Date.now()});await logEvent({...l,status:sel.value},'note','Stage set to '+ST[sel.value])};return sel})())),
+   el('h2',0,'History'),el('div',{class:'card'},el('table',0,el('tbody',0,...(evs.length?evs:[{at:0}]).map(e=>e.type?el('tr',0,el('td',0,ago(e.at)),el('td',0,nm(e.by)),el('td',0,el('span',{class:'t'},EV[e.type]?.[0]||e.type)),el('td',0,e.note)):el('tr',0,el('td',0,'No activity yet.')))))))}
+function route(){cur=location.hash.startsWith('#lead-')?location.hash.slice(6):'';renderDetail();if(!cur)window.scrollTo(0,0)}
+function render(){renderDetail();
   const fm=$('fm').value,fo=$('fo').value,fs=$('fs').value,n=f=>L.filter(f).length;
   const sent=E.filter(e=>e.type==='sent').length,rep=n(l=>['replied','interested','declined','in_talks','client'].includes(l.status));
   $('kpis').replaceChildren(...[['Leads',L.length],['Emails sent',sent],['Follow-ups',E.filter(e=>e.type==='followup').length],['Replied',rep],['Reply rate',sent?Math.round(100*rep/sent)+'%':'–'],['Interested',n(l=>l.status==='interested')],['Clients',n(l=>l.status==='client')],['Opted out',n(l=>l.status==='opted_out')]].map(([a,b])=>el('div',{class:'k'},el('b',0,b),el('span',0,a))));
@@ -65,11 +83,9 @@ function render(){
     return el('tr',0,el('td',0,el('b',0,nm(id)+(id===me?' (you)':''))),el('td',0,n(l=>l.owner===id)),el('td',0,c('sent')),el('td',0,c('followup')),el('td',0,c('reply')+c('positive')+c('negative')),el('td',0,c('positive')),el('td',0,c('won')),el('td',0,last?ago(last):'–'))}));
   const ms=[...new Set(L.map(l=>l.country).filter(Boolean))];[['fm',ms,x=>MK[x]||x],['fo',[...new Set(L.map(l=>l.owner))].filter(Boolean),nm],['fs',Object.keys(ST),x=>ST[x]]].forEach(([id,vals,f])=>{const s=$(id),v=s.value,first=s.options[0];s.replaceChildren(first,...vals.map(x=>new Option(f(x),x)));s.value=v});
   $('rows').replaceChildren(...L.filter(l=>(!fm||l.country===fm)&&(!fo||l.owner===fo)&&(!fs||l.status===fs)).sort((a,b)=>b.updated-a.updated).map(l=>{
-    const dead=['opted_out','bounced'].includes(l.status),note=el('input',{placeholder:'note (optional)',style:'width:100%;margin-top:6px'});
-    const btn=t=>el('button',{disabled:dead&&t==='sent'?'':null,onclick:async e=>{e.target.disabled=true;try{await logEvent(l,t,note.value.trim());note.value=''}catch(x){alert('Could not save: '+x.message)}e.target.disabled=false}},EV[t][0]);
-    return el('tr',0,el('td',0,el('b',0,l.business),el('br'),el('small',0,[l.category,l.city].filter(Boolean).join(' · ')),l.website?el('div',0,el('a',{href:l.website,target:'_blank',rel:'noopener'},'website')):''),
-      el('td',0,MK[l.country]||l.country),el('td',0,nm(l.owner)),el('td',0,el('span',{class:'t '+(['interested','client'].includes(l.status)?'pos':['declined','opted_out','bounced','lost'].includes(l.status)?'neg':'')},ST[l.status]||l.status),dead?el('div',{class:'neg'},'Do not email'):''),
-      el('td',0,note,el('div',{class:'ev'},...Object.keys(EV).map(btn))))}));
+    return el('tr',0,el('td',0,el('a',{href:'#lead-'+l.slug,style:'font-weight:700'},l.business),el('br'),el('small',0,[l.category,l.city].filter(Boolean).join(' · ')),l.website?el('div',0,el('a',{href:l.website,target:'_blank',rel:'noopener'},'website')):''),
+      el('td',0,MK[l.country]||l.country),el('td',0,nm(l.owner)),el('td',0,el('span',{class:'t '+(['interested','client'].includes(l.status)?'pos':['declined','opted_out','bounced','lost'].includes(l.status)?'neg':'')},ST[l.status]||l.status),['opted_out','bounced'].includes(l.status)?el('div',{class:'neg'},'Do not email'):''),
+      el('td',0,l.video?'Video ':'',l.email_subject?'Email ':'',el('a',{href:'#lead-'+l.slug},'Open')))}));
   $('feed').replaceChildren(...E.slice(0,60).map(e=>el('tr',0,el('td',0,ago(e.at)),el('td',0,nm(e.by)),el('td',0,L.find(l=>l.slug===e.slug)?.business||e.slug),el('td',0,el('span',{class:'t'},EV[e.type]?.[0]||e.type)),el('td',0,e.note))));
 }
 async function boot(){
@@ -83,7 +99,7 @@ async function boot(){
     const r=await addLead({business:g('business'),city:g('city'),country:g('country'),category:g('category'),website:g('website')});
     $('addmsg').textContent=r.dup?'Already in the system, owned by '+nm(r.dup.owner)+'. Do not contact them twice.':'Added to your leads.';if(r.ok)['business','city','category','website'].forEach(k=>$('a_'+k).value='')}},'Add lead')]);
   $('imp').onclick=async()=>{const rows=csv($('csv').value).filter(r=>r.business);let a=0,d=0;for(const r of rows){const x=await addLead({business:r.business,slug:r.slug,website:r.website,category:r.category,city:r.city,country:r.country,status:['scouted','researched','built','drafted'].includes(r.status)?r.status:'scouted'});x.ok?a++:d++}$('impmsg').textContent=a+' added, '+d+' already there.'};
-  ['fm','fo','fs'].forEach(i=>$(i).onchange=render);
+  ['fm','fo','fs'].forEach(i=>$(i).onchange=render);addEventListener('hashchange',route);route();
   db.collection('leads').onSnapshot(async s=>{got=1;clearTimeout(timer);L=s.docs.map(d=>d.data());await names(L.map(l=>l.owner));render()});
   db.collection('events').orderBy('at','desc').limit(500).onSnapshot(async s=>{got=1;E=s.docs.map(d=>d.data());await names(E.map(e=>e.by));render()});
 }

@@ -23,6 +23,6 @@ const chrome = process.env.REMOTION_BROWSER || ''; // optional: path to your own
 try {
   execFileSync('node', [join(here, 'node_modules/@remotion/cli/remotion-cli.js'), 'render', 'src/index.jsx', 'Ad', tmp[4],
     `--props=${tmp[3]}`, `--public-dir=${dir}`, '--crf=23', '--log=error', ...(chrome && existsSync(chrome) ? [`--browser-executable=${chrome}`, '--chrome-mode=chrome-for-testing'] : [])], { cwd: here, stdio: 'inherit' });
-  run(['-i', tmp[4], '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', join(dir, 'ad.mp4')]);
+  run(['-i', tmp[4], '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', join(dir, 'ad.mp4')]);
   run(['-ss', '1.6', '-i', join(dir, 'ad.mp4'), '-frames:v', '1', '-vf', 'scale=540:-1', join(dir, 'ad.jpg')]);
 } finally { tmp.forEach(f => rmSync(f, { force: true })); }

@@ -29,7 +29,7 @@ Same stages, one batch per market, `country` in every row. Offer and legal gates
 4. Tell the user: each sample video is reachable by anyone who has its link.
 
 ## Stage 1: scout
-Meta Ad Library first; Google Ads Transparency Center only to check a known name. Gate: score 3+, ad live now, not in the suppression list (`opted_out`, `no`, `client`, or already contacted).
+Meta Ad Library first (count each advertiser's live ads); Google Ads Transparency Center only to check a known name. Gate: score 4+ (v2 scoring in SKILL.md), 3+ ads live now, not in the suppression list (`opted_out`, `no`, `client`, or already contacted).
 
 ## Stage 2: research
 lead.json: `{business, slug, website, category, city, ad: {platform, date, offer, asks_to}, services_with_prices: [], hours, contact_handle, email, email_source, brand_colour, observation, photo_urls: []}`.
@@ -66,12 +66,14 @@ Every send and every answer is logged, so `outreach/dashboard.html` is always tr
 - Then `node tools/tracker/report.mjs` and open `outreach/dashboard.html` (funnel, per-market numbers, every lead's status, feedback log).
 - Learning: after 30 sends compare reply rate by market, trade, hook and subject, and change one thing.
 
-## Team logging (jimcloser)
-When more than one person runs this SOP, the shared record is the jimcloser artifact (`docs/JIMCLOSER.md`, id `73d00043-f84a-4153-a650-4e1fcdf1b6f9`). It runs under the current user's Claude account.
+## Team logging (shwaricloser)
+When more than one person runs this SOP, the shared record is the shwaricloser artifact (`docs/SHWARICLOSER.md`, id `73d00043-f84a-4153-a650-4e1fcdf1b6f9`). It runs under the current user's Claude account.
 - Once per session call `db_whoami` on that id and keep the returned `id` as `by`.
 - **Before** scouting or researching a business, `db_get` `leads/<slug>`. If it exists, skip it and tell the user who owns it. Never contact a business twice.
 - **New lead:** `db_write` set `leads/<slug>` = `{slug,business,city,country (KE|US|GB),category,website (https only, else ""),status:"scouted",owner:<by>,created:<ms>,updated:<ms>}`. No emails or phone numbers.
 - **After every send, reply or outcome:** `db_write` set `events/<ms>-<rand>` = `{slug,type,note,by,at:<ms>}` and `update` `leads/<slug>` status (sent, replied, interested, declined, opted_out, bounced, in_talks, client, lost) with `updated`. `update` needs `ifVersion` from `db_get`.
+- **Detail view fields** on `leads/<slug>`: `video` (`videos/<slug>.mp4`), `email_subject`, `email_body` (no recipient address), `drafted_at`, `sent_at`. Write them when the Gmail draft is created (status `drafted`) and when it is sent (status `sent`, plus a `sent` event).
+- **Videos:** the page plays files that are part of the artifact. To add one, republish with `publish_files` in patch mode, adding `videos/<slug>.mp4` (needs Editor access, base_version from `get_artifact`). Videos must be H.264 yuv420p (make-ad.mjs does this).
 - Types: sent, followup, reply, positive, negative, opt_out, bounce, call, pilot, won, lost, note.
 - If a lead is `opted_out` or `bounced`, never draft or send to it.
 Local `track.mjs` and `report.mjs` still work for a private, single-user view.

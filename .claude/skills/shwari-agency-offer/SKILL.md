@@ -43,12 +43,27 @@ Do not put the price in the first email.
 
 **US and UK:** use `GLOBAL.md` for price, market and legal rules.
 
-## ICP and scoring
+## ICP and scoring (v2: buyers of motion and AI ads)
 
-Owner-run Kenyan business, 1-10 staff, sells or takes bookings through chat. Services first (salons, clinics, studios, repair, cleaning), then chat shops, stays, rentals, venues.
+Pivot: sell to businesses that already pay for video ads and buy creative often, because a better ad is an easy yes for them. Shwari answering their messages is the second line of the pitch, not the first.
 
-Score 1 point each: running an ad now; ad or site asks people to message or book; no booking system; owner reachable; clear priced catalogue.
-A = 4-5 (pitch), B = 3 (pitch if time), below 3 = skip. Also skip: large companies, gambling, lending, adult, politics, and anything needing automatic payment matching.
+Who, in order: online stores and DTC brands (fashion, beauty and skincare products, jewellery, home, gifts, food and drink); online coaches, course makers and training schools; app and software startups; real estate developers and agents; travel and tour operators; salons, spas and clinics only when they run several video ads. Markets: Kenya, US, UK, and other English-speaking markets.
+
+Look for a business with a website or store, a published email and a founder or marketing contact, that runs several ads and refreshes them.
+
+Score 1 point each (max 6):
+1. 3 or more ads live now.
+2. New ads started in the last 30 days (they keep spending).
+3. The ads are video, carousel or UGC-style (they already buy creative).
+4. The creative looks static, stock or low effort (our upgrade is obvious).
+5. Website or store with a published business email.
+6. Founder, owner or marketing lead can be named.
+
+A = 5-6, B = 4 (pitch if time), below 4 = skip. Skip: large brands and chains with in-house studios, gambling, lending, adult, politics, medical or weight-loss claims, crypto, and anything needing automatic payment matching.
+
+Pitch order for brands: the sample motion ad first, then "four like it every month", then Shwari answering DMs and comments from your catalogue. Never claim the video will lift sales. Shwari does not reserve stock or track delivery: say so if asked.
+
+Email variant B (brands), under 120 words: "I saw you are running <n> ads on <platform>, including <specific ad, date>. I made a 15-second motion version of it: <sample>. Want four like it every month? You pay only after you approve your first full video. Shwari, our AI team, can also answer the messages those ads bring in. <sender>, Shwari. Reply "no" and I will not email again." Variant A (below) stays for local services.
 
 ## Workflow
 

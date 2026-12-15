@@ -11,7 +11,9 @@ Offer: 4 ad videos a month plus Shwari (AI chat team and booking page) for KES 1
 | `.claude/agents/` | Four agents: scout, researcher, ad-maker, packager |
 | `tools/client-ads/` | Remotion ad template, free neural voice-over, renderer |
 | `tools/tracker/` | `track.mjs` logs events, `report.mjs` builds `outreach/dashboard.html` |
-| `apps/jimcloser/` | Source of the shared team dashboard (see `docs/JIMCLOSER.md`) |
+| `artifacts/` | The launch video pipeline and the A4 and phone flyer sources (rebuild with their own README; renders are not stored) |
+| `.claude/skills/shwari-marketing/` | What we can say publicly, and how public images are made |
+| `apps/shwaricloser/` | Source of the shared team dashboard (see `docs/SHWARICLOSER.md`) |
 | `integrations/harvey/` | Optional Harvey config (not required) |
 | `brand/` | Brand guide (`BRAND.md`) and the offer and prices (`brand.json`, shown on the dashboard) |
 | `outreach.example/` | Empty CSV headers. Copy to `outreach/` |
@@ -40,4 +42,4 @@ Remotion is free for individuals and teams of up to 3; larger companies need its
 The brand is **Shwari**: "Ads that get answered." See `brand/BRAND.md`. To keep your lead data outside the repo, set `OUTREACH_DIR` to its folder before running the tracker scripts.
 
 ## Team
-Everyone logs to one shared dashboard, jimcloser, identified by their own Claude account. Setup and sharing steps: `docs/JIMCLOSER.md`.
+Everyone logs to one shared dashboard, shwaricloser, identified by their own Claude account. Setup and sharing steps: `docs/SHWARICLOSER.md`.
