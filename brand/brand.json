@@ -1,0 +1,14 @@
+{
+  "name": "Shwari",
+  "descriptor": "Ad videos + an AI team that answers",
+  "tagline": "Ads that get answered.",
+  "promise": "Four ad videos a month, plus an AI team that answers the people who reply. Pay only after you approve your first video.",
+  "colors": { "indigo": "#4B3BDB", "ink": "#14151F", "paper": "#F6F5F1", "lime": "#C8F169" },
+  "font": "Space Grotesk",
+  "offers": [
+    { "market": "Kenya", "price": "KES 15,000 / month", "fallback": "Shwari alone: KES 5,000 / month", "includes": "4 ad videos, Shwari chat team, booking page, monthly report, no setup fee" },
+    { "market": "US", "price": "USD 299 / month", "fallback": "Shwari alone: USD 79 / month", "includes": "Same package. Postal address and opt-out in every email" },
+    { "market": "UK", "price": "GBP 229 / month", "fallback": "Shwari alone: GBP 59 / month", "includes": "Same package. Limited companies and LLPs only" }
+  ],
+  "terms": ["Free 15-second sample first", "Pay after you approve the first video", "No contract, cancel any month", "A free month if fewer than 4 videos are delivered", "Founding price locked 12 months for the first 10 clients"]
+}

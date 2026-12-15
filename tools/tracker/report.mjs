@@ -4,7 +4,8 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from './csv.mjs';
 
-const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '../../outreach');
+const repo = resolve(fileURLToPath(new URL('.', import.meta.url)), '../..');
+const root = resolve(process.env.OUTREACH_DIR || join(repo, 'outreach'));
 const leads = parse(readFileSync(join(root, 'leads.csv'), 'utf8')).rows.filter(r => r.slug && !r.slug.startsWith('_'));
 const events = existsSync(join(root, 'events.csv')) ? parse(readFileSync(join(root, 'events.csv'), 'utf8')).rows : [];
 const has = (slug, ...t) => events.some(e => e.slug === slug && t.includes(e.type));
@@ -16,7 +17,10 @@ const data = leads.map(l => ({
   replied: has(l.slug, 'reply', 'positive', 'negative'), positive: has(l.slug, 'positive'), negative: has(l.slug, 'negative', 'opt_out'),
   bounced: has(l.slug, 'bounce'), call: has(l.slug, 'call', 'pilot', 'won'), won: has(l.slug, 'won'),
 }));
-const out = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shwari outreach</title>
+const brand = JSON.parse(readFileSync(join(repo, 'brand/brand.json'), 'utf8'));
+const esc = t => String(t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const offerHtml = brand.offers.map(o => '<tr><td><b>' + esc(o.market) + '</b></td><td>' + esc(o.price) + '</td><td>' + esc(o.includes) + '</td><td>' + esc(o.fallback) + '</td></tr>').join('');
+const out = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(brand.name)} outreach</title>
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#14151f;--mute:#5b6072;--line:#e3e2dc;--acc:#4b3bdb;--ok:#14804a;--bad:#b3261e}
 @media(prefers-color-scheme:dark){:root{--bg:#0e0f1a;--card:#171829;--ink:#ecedf6;--mute:#a1a6bd;--line:#2a2c42;--acc:#9b8cff;--ok:#4cc38a;--bad:#ff7b72}}
@@ -30,8 +34,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .t{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;border:1px solid var(--line)}.pos{color:var(--ok)}.neg{color:var(--bad)}
 .tbl{overflow-x:auto}select{font:inherit;padding:4px 8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}
 </style></head><body><main>
-<h1>Shwari outreach</h1><p class="sub">Updated <span id="d"></span>. Private: lives on this computer only. <label>Market <select id="m"><option value="">All</option></select></label></p>
+<h1>${esc(brand.name)} <small style="font-weight:400;color:var(--mute)">${esc(brand.tagline)}</small></h1><p class="sub">Updated <span id="d"></span>. Private: lives on this computer only. <label>Market <select id="m"><option value="">All</option></select></label></p>
 <div class="kpis" id="kpis"></div>
+<h2>Offer</h2><div class="card tbl"><p style="margin:0 0 8px">${esc(brand.promise)}</p><table><thead><tr><th>Market</th><th>Price</th><th>Includes</th><th>Fallback</th></tr></thead><tbody>${offerHtml}</tbody></table><p class="sub" style="margin:8px 0 0">${brand.terms.map(esc).join(" · ")}</p></div>
 <h2>Funnel</h2><div class="card" id="funnel"></div>
 <h2>Leads</h2><div class="card tbl"><table><thead><tr><th>Business</th><th>Market</th><th>Status</th><th>Ad</th><th>Sent</th><th>Replied</th><th>Latest</th></tr></thead><tbody id="rows"></tbody></table></div>
 <h2>Feedback and activity</h2><div class="card tbl"><table><thead><tr><th>Date</th><th>Lead</th><th>Event</th><th>Note</th></tr></thead><tbody id="ev"></tbody></table></div>

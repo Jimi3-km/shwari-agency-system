@@ -12,6 +12,7 @@ Offer: 4 ad videos a month plus Shwari (AI chat team and booking page) for KES 1
 | `tools/client-ads/` | Remotion ad template, free neural voice-over, renderer |
 | `tools/tracker/` | `track.mjs` logs events, `report.mjs` builds `outreach/dashboard.html` |
 | `integrations/harvey/` | Optional Harvey config (not required) |
+| `brand/` | Brand guide (`BRAND.md`) and the offer and prices (`brand.json`, shown on the dashboard) |
 | `outreach.example/` | Empty CSV headers. Copy to `outreach/` |
 
 ## Set up (once)
@@ -33,3 +34,6 @@ Offer: 4 ad videos a month plus Shwari (AI chat team and booking page) for KES 1
 Videos work. Lead sourcing is the weak part: many advertisers publish no email. No campaign has been sent yet, and prices are desk research that buyers have not tested. Check Kenyan, UK and US email rules with a lawyer before sending in volume.
 
 Remotion is free for individuals and teams of up to 3; larger companies need its paid licence.
+
+## Brand
+The brand is **Shwari**: "Ads that get answered." See `brand/BRAND.md`. To keep your lead data outside the repo, set `OUTREACH_DIR` to its folder before running the tracker scripts.

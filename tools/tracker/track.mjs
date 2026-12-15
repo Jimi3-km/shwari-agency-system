@@ -7,7 +7,8 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse, stringify } from './csv.mjs';
 
-const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '../../outreach');
+const repo = resolve(fileURLToPath(new URL('.', import.meta.url)), '../..');
+const root = resolve(process.env.OUTREACH_DIR || join(repo, 'outreach'));
 const EV = join(root, 'events.csv'), LEADS = join(root, 'leads.csv');
 const TYPES = ['sent', 'followup', 'reply', 'positive', 'negative', 'opt_out', 'bounce', 'call', 'pilot', 'won', 'lost', 'note'];
 const STATUS = { sent: 'sent', followup: 'sent', reply: 'replied', positive: 'replied', negative: 'no', opt_out: 'opted_out', bounce: 'bounced', call: 'call', pilot: 'pilot', won: 'client', lost: 'lost' };
