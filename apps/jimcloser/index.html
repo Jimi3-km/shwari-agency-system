@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jimcloser</title>
+<meta name="claude:search" content="A shared sales outreach tracker for a small team. Each teammate adds leads, logs emails sent, replies and clients, and sees a team funnel, a per-person scoreboard and an activity feed. Looks like a clean dashboard with KPI tiles, tables and a log. Also called a CRM, pipeline tracker or outreach log.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#14151f;--mute:#5b6072;--line:#e3e2dc;--acc:#4b3bdb;--ok:#14804a;--bad:#b3261e;--lime:#c8f169}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0f1a;--card:#171829;--ink:#ecedf6;--mute:#a1a6bd;--line:#2a2c42;--acc:#9b8cff;--ok:#4cc38a;--bad:#ff7b72}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:20px 16px 60px}
+main{max-width:1040px;margin:auto}h1{font-size:24px;margin:0}h1 small{font-weight:400;color:var(--mute);font-size:15px;margin-left:8px}h2{font-size:16px;margin:26px 0 10px}
+.sub{color:var(--mute);margin:4px 0 14px}.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:8px 12px;color:var(--mute);font-size:13px;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.k b{display:block;font-size:26px;line-height:1.1}.k span{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;font-size:12px}
+.t{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;border:1px solid var(--line)}.pos{color:var(--ok)}.neg{color:var(--bad)}
+input,select,button,textarea{font:inherit;padding:6px 9px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+button{cursor:pointer}button.p{background:var(--acc);color:#fff;border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>input{flex:1;min-width:130px}.ev{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.ev button{padding:2px 8px;font-size:12px}
+.bar{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;margin:5px 0}.bar i{display:block;height:13px;border-radius:7px;background:var(--acc);min-width:2px}
+details summary{cursor:pointer;color:var(--acc)}textarea{width:100%;min-height:90px;margin-top:8px}
+</style></head><body><main>
+<h1>jimcloser<small>Shwari team outreach</small></h1>
+<p class="sub" id="who">Connecting…</p>
+<div class="note">Every action you take here is saved with your Claude account name, so the team can see who did what. Do not store business phone numbers, email addresses or messages here.</div>
+<div class="kpis" id="kpis"></div>
+<h2>Funnel</h2><div class="card" id="funnel"></div>
+<h2>Team</h2><div class="card"><table><thead><tr><th>Teammate</th><th>Leads</th><th>Sent</th><th>Follow-ups</th><th>Replies</th><th>Interested</th><th>Clients</th><th>Last active</th></tr></thead><tbody id="team"></tbody></table></div>
+<h2>Add a lead</h2><div class="card"><div class="row" id="add"></div><p class="sub" id="addmsg" style="margin:8px 0 0"></p>
+<details style="margin-top:10px"><summary>Import from outreach/leads.csv</summary><textarea id="csv" placeholder="Paste the rows of leads.csv here (header row included). Only business, slug, website, category, city, country and status are used; emails stay on your computer."></textarea><div class="row" style="margin-top:6px"><button class="p" id="imp">Import new leads</button><span class="sub" id="impmsg" style="margin:0"></span></div></details></div>
+<h2>Leads</h2><p class="row"><select id="fm"><option value="">All markets</option></select><select id="fo"><option value="">Everyone's leads</option></select><select id="fs"><option value="">Any status</option></select></p>
+<div class="card"><table><thead><tr><th>Business</th><th>Market</th><th>Owner</th><th>Status</th><th>Log</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Activity</h2><div class="card"><table><thead><tr><th>When</th><th>Who</th><th>Lead</th><th>Event</th><th>Note</th></tr></thead><tbody id="feed"></tbody></table></div>
+</main><script>
+const $=id=>document.getElementById(id);
+const el=(t,a,...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(v==null)continue;x==='class'?e.className=v:x.startsWith('on')?e[x]=v:e.setAttribute(x,v)};k.flat().forEach(c=>e.append(c?.nodeType?c:document.createTextNode(c??'')));return e};
+const ST={scouted:'Found',researched:'Researched',built:'Ad built',drafted:'Drafted',sent:'Sent',replied:'Replied',interested:'Interested',declined:'Declined',opted_out:'Opted out',bounced:'Bounced',in_talks:'Call or pilot',client:'Client',lost:'Lost'};
+const EV={sent:['Sent','sent'],followup:['Follow-up'],reply:['Replied','replied'],positive:['Interested','interested'],negative:['Not interested','declined'],opt_out:['Opted out','opted_out'],bounce:['Bounced','bounced'],call:['Call','in_talks'],pilot:['Pilot','in_talks'],won:['Client','client'],lost:['Lost','lost'],note:['Note']};
+const MK={KE:'Kenya',US:'US',GB:'UK'},EARLY=['scouted','researched','built','drafted','sent'];
+let db,user,me='',L=[],E=[],P={},got=0;
+const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+const nm=id=>P[id]?.name||(id===me?'You':'Teammate');
+async function names(ids){try{P={...P,...(await user.profiles([...new Set(ids)].filter(Boolean)))}}catch{}}
+function ago(t){const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
+async function logEvent(l,type,note){
+  const when=Date.now(),id=when+'-'+Math.random().toString(36).slice(2,7);
+  await db.doc('events/'+id).set({slug:l.slug,type,note:note||'',by:me,at:when});
+  const s=EV[type][1],up={updated:when};
+  if(s&&(type!=='sent'||EARLY.includes(l.status)))up.status=s;
+  await db.doc('leads/'+l.slug).update(up);
+}
+async function addLead(d){
+  const slug=d.slug||slugify(d.business+' '+(d.city||'')),ex=L.find(x=>x.slug===slug);
+  if(ex)return{dup:ex};
+  await db.doc('leads/'+slug).set({slug,business:d.business,city:d.city||'',country:d.country||'',category:d.category||'',website:/^https:\/\//.test(d.website||'')?d.website:'',status:d.status||'scouted',owner:me,created:Date.now(),updated:Date.now()});
+  return{ok:1};
+}
+function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x))rows.push(r);const h=rows.shift()||[];return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k.trim(),x[i]||''])))}
+function render(){
+  const fm=$('fm').value,fo=$('fo').value,fs=$('fs').value,n=f=>L.filter(f).length;
+  const sent=E.filter(e=>e.type==='sent').length,rep=n(l=>['replied','interested','declined','in_talks','client'].includes(l.status));
+  $('kpis').replaceChildren(...[['Leads',L.length],['Emails sent',sent],['Follow-ups',E.filter(e=>e.type==='followup').length],['Replied',rep],['Reply rate',sent?Math.round(100*rep/sent)+'%':'–'],['Interested',n(l=>l.status==='interested')],['Clients',n(l=>l.status==='client')],['Opted out',n(l=>l.status==='opted_out')]].map(([a,b])=>el('div',{class:'k'},el('b',0,b),el('span',0,a))));
+  const steps=[['Leads',L.length],['Sent',sent],['Replied',rep],['Interested',n(l=>['interested','in_talks','client'].includes(l.status))],['Clients',n(l=>l.status==='client')]],top=Math.max(1,steps[0][1]);
+  $('funnel').replaceChildren(...steps.map(([a,b])=>el('div',{class:'bar'},el('span',0,a),el('i',{style:'width:'+Math.min(100,100*b/top)+'%'}),el('b',0,b))));
+  const ids=[...new Set([...L.map(l=>l.owner),...E.map(e=>e.by),me])].filter(Boolean);
+  $('team').replaceChildren(...ids.map(id=>{const ev=E.filter(e=>e.by===id),c=t=>ev.filter(e=>e.type===t).length,last=ev[0]?.at;
+    return el('tr',0,el('td',0,el('b',0,nm(id)+(id===me?' (you)':''))),el('td',0,n(l=>l.owner===id)),el('td',0,c('sent')),el('td',0,c('followup')),el('td',0,c('reply')+c('positive')+c('negative')),el('td',0,c('positive')),el('td',0,c('won')),el('td',0,last?ago(last):'–'))}));
+  const ms=[...new Set(L.map(l=>l.country).filter(Boolean))];[['fm',ms,x=>MK[x]||x],['fo',[...new Set(L.map(l=>l.owner))].filter(Boolean),nm],['fs',Object.keys(ST),x=>ST[x]]].forEach(([id,vals,f])=>{const s=$(id),v=s.value,first=s.options[0];s.replaceChildren(first,...vals.map(x=>new Option(f(x),x)));s.value=v});
+  $('rows').replaceChildren(...L.filter(l=>(!fm||l.country===fm)&&(!fo||l.owner===fo)&&(!fs||l.status===fs)).sort((a,b)=>b.updated-a.updated).map(l=>{
+    const dead=['opted_out','bounced'].includes(l.status),note=el('input',{placeholder:'note (optional)',style:'width:100%;margin-top:6px'});
+    const btn=t=>el('button',{disabled:dead&&t==='sent'?'':null,onclick:async e=>{e.target.disabled=true;try{await logEvent(l,t,note.value.trim());note.value=''}catch(x){alert('Could not save: '+x.message)}e.target.disabled=false}},EV[t][0]);
+    return el('tr',0,el('td',0,el('b',0,l.business),el('br'),el('small',0,[l.category,l.city].filter(Boolean).join(' · ')),l.website?el('div',0,el('a',{href:l.website,target:'_blank',rel:'noopener'},'website')):''),
+      el('td',0,MK[l.country]||l.country),el('td',0,nm(l.owner)),el('td',0,el('span',{class:'t '+(['interested','client'].includes(l.status)?'pos':['declined','opted_out','bounced','lost'].includes(l.status)?'neg':'')},ST[l.status]||l.status),dead?el('div',{class:'neg'},'Do not email'):''),
+      el('td',0,note,el('div',{class:'ev'},...Object.keys(EV).map(btn))))}));
+  $('feed').replaceChildren(...E.slice(0,60).map(e=>el('tr',0,el('td',0,ago(e.at)),el('td',0,nm(e.by)),el('td',0,L.find(l=>l.slug===e.slug)?.business||e.slug),el('td',0,el('span',{class:'t'},EV[e.type]?.[0]||e.type)),el('td',0,e.note))));
+}
+async function boot(){
+  const timer=setTimeout(()=>{if(!got)$('who').textContent='Still connecting. Open this page from claude.ai while signed in, and ask the owner for Contributor access.'},10000);
+  db=await claude.use('db');user=await claude.use('user');
+  if(!db||!user){$('who').textContent='This page needs the shared database. Sign in to claude.ai and ask the owner to share it with you as a Contributor.';return}
+  me=(await user.me()).id||await user.id();await names([me]);
+  $('who').textContent='Signed in as '+nm(me)+'. Your actions are logged under this name.';
+  const f=(k,p)=>el('input',{id:'a_'+k,placeholder:p});
+  $('add').replaceChildren(...[f('business','Business name'),f('city','City'),el('select',{id:'a_country'},...Object.entries(MK).map(([k,v])=>new Option(v,k))),f('category','Category (salon, spa…)'),f('website','https://…'),el('button',{class:'p',onclick:async()=>{const g=k=>$('a_'+k).value.trim();if(!g('business'))return;
+    const r=await addLead({business:g('business'),city:g('city'),country:g('country'),category:g('category'),website:g('website')});
+    $('addmsg').textContent=r.dup?'Already in the system, owned by '+nm(r.dup.owner)+'. Do not contact them twice.':'Added to your leads.';if(r.ok)['business','city','category','website'].forEach(k=>$('a_'+k).value='')}},'Add lead')]);
+  $('imp').onclick=async()=>{const rows=csv($('csv').value).filter(r=>r.business);let a=0,d=0;for(const r of rows){const x=await addLead({business:r.business,slug:r.slug,website:r.website,category:r.category,city:r.city,country:r.country,status:['scouted','researched','built','drafted'].includes(r.status)?r.status:'scouted'});x.ok?a++:d++}$('impmsg').textContent=a+' added, '+d+' already there.'};
+  ['fm','fo','fs'].forEach(i=>$(i).onchange=render);
+  db.collection('leads').onSnapshot(async s=>{got=1;clearTimeout(timer);L=s.docs.map(d=>d.data());await names(L.map(l=>l.owner));render()});
+  db.collection('events').orderBy('at','desc').limit(500).onSnapshot(async s=>{got=1;E=s.docs.map(d=>d.data());await names(E.map(e=>e.by));render()});
+}
+boot().catch(e=>{$('who').textContent='Could not start: '+e.message});
+</script></body></html>

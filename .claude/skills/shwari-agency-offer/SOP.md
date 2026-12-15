@@ -65,3 +65,13 @@ Every send and every answer is logged, so `outreach/dashboard.html` is always tr
 - Check replies when the user says "check replies": for each lead with status `sent`, search the connected Gmail (read only) for threads from that address, summarise any reply in one line, and log it: `reply`, `positive`, `negative`, `opt_out` (any "stop", "unsubscribe" or "no" = `opt_out`, same day), `bounce`, then `call`, `pilot`, `won` or `lost` as the user reports. Put the reply gist in the note; never paste personal details beyond the business's own words.
 - Then `node tools/tracker/report.mjs` and open `outreach/dashboard.html` (funnel, per-market numbers, every lead's status, feedback log).
 - Learning: after 30 sends compare reply rate by market, trade, hook and subject, and change one thing.
+
+## Team logging (jimcloser)
+When more than one person runs this SOP, the shared record is the jimcloser artifact (`docs/JIMCLOSER.md`, id `73d00043-f84a-4153-a650-4e1fcdf1b6f9`). It runs under the current user's Claude account.
+- Once per session call `db_whoami` on that id and keep the returned `id` as `by`.
+- **Before** scouting or researching a business, `db_get` `leads/<slug>`. If it exists, skip it and tell the user who owns it. Never contact a business twice.
+- **New lead:** `db_write` set `leads/<slug>` = `{slug,business,city,country (KE|US|GB),category,website (https only, else ""),status:"scouted",owner:<by>,created:<ms>,updated:<ms>}`. No emails or phone numbers.
+- **After every send, reply or outcome:** `db_write` set `events/<ms>-<rand>` = `{slug,type,note,by,at:<ms>}` and `update` `leads/<slug>` status (sent, replied, interested, declined, opted_out, bounced, in_talks, client, lost) with `updated`. `update` needs `ifVersion` from `db_get`.
+- Types: sent, followup, reply, positive, negative, opt_out, bounce, call, pilot, won, lost, note.
+- If a lead is `opted_out` or `bounced`, never draft or send to it.
+Local `track.mjs` and `report.mjs` still work for a private, single-user view.
