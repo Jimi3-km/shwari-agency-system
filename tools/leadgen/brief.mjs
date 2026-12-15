@@ -13,7 +13,7 @@ const rows = parse(readFileSync(join(OUT, 'leads.csv'), 'utf8')).rows.filter(r =
 for (const r of rows) {
   const dir = join(OUT, r.slug); if (!existsSync(join(dir, 'lead.json'))) continue;
   const L = JSON.parse(readFileSync(join(dir, 'lead.json'), 'utf8')), cc = L.country || 'US';
-  const seen = new Set(); const ps = L.services_with_prices.map(s => { const m = s.match(/^(.*) \$([\d.]+)$/); return m && parseFloat(m[2]) > 0 && !/gift ?card|shipping|insurance|sample|tip\b|protection/i.test(m[1]) && { title: short(m[1].replace(/^[^A-Za-z0-9]+/, '')), price: money(m[2], cc) }; }).filter(p => p && p.title && !seen.has(p.title.toLowerCase()) && seen.add(p.title.toLowerCase())).slice(0, 3);
+  const seen = new Set(); const ps = L.services_with_prices.map(s => { const m = s.match(/^(.*) \$([\d.]+)$/); return m && parseFloat(m[2]) >= 5 && parseFloat(m[2]) <= 2000 && !/sticker|postcard|pr box|sheet|gift ?card|shipping|insurance|sample|tip\b|protection/i.test(m[1]) && { title: short(m[1].replace(/^[^A-Za-z0-9]+/, '')), price: money(m[2], cc) }; }).filter(p => p && p.title && !seen.has(p.title.toLowerCase()) && seen.add(p.title.toLowerCase())).slice(0, 3);
   if (ps.length < 2) { console.log(r.slug, 'skipped: not enough priced products'); continue; }
   const domain = L.website.replace(/^https?:\/\//, '');
   const photos = readdirSync(dir).filter(f => /^photo\d\.jpg$/.test(f));
