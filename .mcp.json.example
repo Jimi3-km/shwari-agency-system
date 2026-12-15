@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "roxan": { "type": "http", "url": "https://roxan-site.vercel.app/api/mcp?key=YOUR_KEY_HERE" }
+  }
+}

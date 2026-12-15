@@ -1,0 +1,79 @@
+persona:
+  name: "Harvey"
+  company: "Your Company"
+  role: "Business Development"
+  email: "harvey@yourcompany.com"
+  linkedin: "linkedin.com/in/harvey-yourcompany"
+  tone: "professional, consultative, confident"
+
+product:
+  name: "Shwari + monthly ad videos"
+  description: "Four short ad videos a month, plus Shwari: an AI team that answers customers on Instagram, Messenger, web chat and (with Meta approval) WhatsApp, takes the booking or order from the business's own price list, and sends the invoice. The business gets its own booking page. A person confirms every payment."
+  pricing: "Not quoted in the first email. Discuss on a call."
+  key_benefits:
+    - "A finished 15-second sample video made from the business's own live ad"
+    - "Customers get an answer in chat, from the business's own price list"
+    - "The owner confirms every payment; nothing is marked paid automatically"
+  objection_responses:
+    "too expensive": "Fair. You only pay after you approve your first full video, there is no contract, and you can cancel any month."
+    "already have a solution": "Makes sense. Which tool answers your customers' messages today, and who replies after hours?"
+    "not interested": "No problem at all. I will not email again."
+  offer:
+    primary: "4 ad videos a month plus Shwari"
+    entry: "A free 15-second sample video, then pay only after approving the first full video"
+    goal: "get_reply"
+    booking_method: "ask_preference"
+    booking_url: ""
+    meeting_duration: "15 minutes"
+    meeting_owner: ""
+
+icp:
+  industries:
+    - "Hair salon"
+    - "Spa"
+    - "Barbershop"
+    - "Med spa"
+    - "Clinic"
+  company_size: "1-10 employees"
+  titles:
+    - "Owner"
+    - "Founder"
+    - "Manager"
+  geography:
+    - "Kenya"
+    - "United States"
+    - "United Kingdom"
+  hiring_signals: []
+
+channels:
+  email:
+    enabled: true
+    provider: "gmail"          # gmail (recommended) | microsoft | smtp | instantly
+    max_daily_sends: 50
+    require_approval: true      # native providers: emails wait in the Outbox
+    send_to_risky: false        # also send to catch-all domains (off = safest)
+    max_bounce_rate: 0.05       # pause all sending if bounces exceed this
+  linkedin:
+    enabled: false
+    max_daily_connections: 20
+    max_daily_messages: 10
+
+usage:
+  max_daily_claude_percent: 80
+  heartbeat_interval_minutes: 15
+  quiet_hours:
+    start: "22:00"
+    end: "07:00"
+    timezone: "Africa/Nairobi"
+
+# Optional: check each new recipient with Precleared (precleared.dev) before
+# the first cold email: may cold marketing email go to this address under UK
+# PECR, US CAN-SPAM, Canada's CASL, Germany's UWG and France's rules? Any other
+# answer holds the email back, with the reason in the Outbox. One check per
+# address; 10 a day free without a key, 25 with a free key (PRECLEARED_API_KEY
+# in .env). Applies to the native providers (gmail, smtp).
+compliance:
+  precleared:
+    enabled: false
+    sender_country: ""          # GB or US: where your business is based
+    address_source: "unknown"   # published | bought | scraped | given | unknown
