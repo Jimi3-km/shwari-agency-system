@@ -1,0 +1,5 @@
+{"scenes":[
+ {"kicker":"A rule we keep","lines":["Customers","claim a","payment."],"hi":[2],"len":2.8},
+ {"lines":["You","confirm it."],"hi":[1],"sub":"No agent ever marks a payment as paid.","len":3},
+ {"lines":["Then a","receipt."],"hi":[1],"sub":"After you verify, the customer gets a confirmation and a PDF receipt.","len":3.4}],
+ "end":{"len":3.4,"tag":"Ads that get answered.","cta":"Agents that never touch your money","url":"ai.tryavora.space/b/shwari"}}

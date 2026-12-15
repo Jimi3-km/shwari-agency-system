@@ -1,0 +1,5 @@
+{"scenes":[
+ {"kicker":"Happy new year","lines":["Start the","year with"],"len":2.4},
+ {"lines":["ads that","get answered."],"hi":[1],"len":2.8},
+ {"kicker":"Free to see first","lines":["A free","15-second","sample ad."],"hi":[2],"sub":"Made to your liking.","len":3.4}],
+ "end":{"len":3.4,"tag":"Ads that get answered.","cta":"Book a free 20-minute setup call","url":"ai.tryavora.space/b/shwari"}}

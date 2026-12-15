@@ -1,0 +1,6 @@
+{"scenes":[
+ {"kicker":"Shwari Agents","lines":["You pay","for ads."],"len":2.2},
+ {"lines":["Customers","reply."],"len":2.2},
+ {"lines":["Who","answers?"],"hi":[1],"len":2.4},
+ {"lines":["Your Shwari","agents."],"hi":[1],"sub":"On web chat and Telegram, and with Meta's approval WhatsApp, Instagram and Messenger.","len":3.6}],
+ "end":{"len":3.4,"tag":"Ads that get answered.","cta":"Ad videos plus AI agents","url":"ai.tryavora.space/b/shwari"}}

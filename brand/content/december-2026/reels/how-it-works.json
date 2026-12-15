@@ -1,0 +1,5 @@
+{"scenes":[
+ {"kicker":"1 · They message","lines":["A customer","messages you."],"len":2.6},
+ {"kicker":"2 · Agents answer","lines":["Shwari answers","from your","catalogue."],"hi":[2],"len":3.2},
+ {"kicker":"3 · You confirm","lines":["A person","checks the","payment."],"hi":[2],"sub":"Nothing is marked paid on an agent's say-so.","len":3.6}],
+ "end":{"len":3.4,"tag":"Ads that get answered.","cta":"Book a free 20-minute setup call","url":"ai.tryavora.space/b/shwari"}}
