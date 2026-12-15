@@ -77,3 +77,6 @@ When more than one person runs this SOP, the shared record is the shwaricloser a
 - Types: sent, followup, reply, positive, negative, opt_out, bounce, call, pilot, won, lost, note.
 - If a lead is `opted_out` or `bounced`, never draft or send to it.
 Local `track.mjs` and `report.mjs` still work for a private, single-user view.
+
+## Stage 6: close and onboard
+A yes is not a close until the client is live on Shwari. Follow "Closing and onboarding" in SKILL.md: onboard at https://ai.tryavora.space (official address), confirm their free website page, and log `won`, then `onboard`, then `live` in shwaricloser. Follow-ups use the same offer points (free website page, AI agents that do the work).

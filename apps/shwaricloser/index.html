@@ -32,9 +32,9 @@ details summary{cursor:pointer;color:var(--acc)}textarea{width:100%;min-height:9
 </div></main><script>
 const $=id=>document.getElementById(id);
 const el=(t,a,...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(v==null)continue;x==='class'?e.className=v:x.startsWith('on')?e[x]=v:e.setAttribute(x,v)};k.flat().forEach(c=>e.append(c?.nodeType?c:document.createTextNode(c??'')));return e};
-const ST={scouted:'Found',researched:'Researched',built:'Ad built',drafted:'Drafted',sent:'Sent',replied:'Replied',interested:'Interested',declined:'Declined',opted_out:'Opted out',bounced:'Bounced',in_talks:'Call or pilot',client:'Client',lost:'Lost'};
-const EV={sent:['Sent','sent'],followup:['Follow-up'],reply:['Replied','replied'],positive:['Interested','interested'],negative:['Not interested','declined'],opt_out:['Opted out','opted_out'],bounce:['Bounced','bounced'],call:['Call','in_talks'],pilot:['Pilot','in_talks'],won:['Client','client'],lost:['Lost','lost'],note:['Note']};
-const STAGES=['scouted','researched','built','drafted','sent','replied','interested','in_talks','client'];let cur='';
+const ST={scouted:'Found',researched:'Researched',built:'Ad built',drafted:'Drafted',sent:'Sent',replied:'Replied',interested:'Interested',declined:'Declined',opted_out:'Opted out',bounced:'Bounced',in_talks:'Call or pilot',client:'Client',lost:'Lost',onboarding:'Onboarding',live:'Live on Shwari'};
+const EV={sent:['Sent','sent'],followup:['Follow-up'],reply:['Replied','replied'],positive:['Interested','interested'],negative:['Not interested','declined'],opt_out:['Opted out','opted_out'],bounce:['Bounced','bounced'],call:['Call','in_talks'],pilot:['Pilot','in_talks'],won:['Client','client'],onboard:['Onboarding started','onboarding'],live:['Live on Shwari','live'],lost:['Lost','lost'],note:['Note']};
+const STAGES=['scouted','researched','built','drafted','sent','replied','interested','in_talks','client','onboarding','live'];let cur='';
 const MK={KE:'Kenya',US:'US',GB:'UK'},EARLY=['scouted','researched','built','drafted','sent'];
 let db,user,me='',L=[],E=[],P={},got=0;
 const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);

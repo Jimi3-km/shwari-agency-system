@@ -63,7 +63,7 @@ A = 5-6, B = 4 (pitch if time), below 4 = skip. Skip: large brands and chains wi
 
 Pitch order for brands: the sample motion ad first, then "four like it every month", then Shwari answering DMs and comments from your catalogue. Never claim the video will lift sales. Shwari does not reserve stock or track delivery: say so if asked.
 
-Email variant B (brands), under 120 words: "I saw you are running <n> ads on <platform>, including <specific ad, date>. I made a 15-second motion version of it: <sample>. Want four like it every month? You pay only after you approve your first full video. Shwari, our AI team, can also answer the messages those ads bring in. <sender>, Shwari. Reply "no" and I will not email again." Variant A (below) stays for local services.
+Use email variant B (see Email) for online brands.
 
 ## Workflow
 
@@ -72,24 +72,49 @@ Follow `SOP.md` in this folder: four agents (scout, researcher, ad-maker, packag
 
 ## Email
 
-Under 120 words, plain text, no attachments, one link (the sample).
+Every first email carries the whole offer: the sample video, four videos a month, and Shwari (ai.tryavora.space) with its two selling points: **a free website page for the business** and **AI agents that do the work** (answer customers, take orders and bookings, send invoices). A person confirms every payment. WhatsApp needs Meta approval. No price in a first email. Plain text, under 130 words, one attached sample (or one link), opt-out line.
 
+**Variant A, local services** (ad seen live):
 Subject: your <offer> ad
 
-> Hi <name>,
+> Hi <name or "there">,
 >
-> I saw your ad for <specific offer> on <platform> on <date>. It asks people to <action>.
+> I saw your ad for <specific offer> on <platform> on <date>. It asks people to <action>. Who answers those messages after hours?
 >
-> Who answers those messages after hours?
+> I made a 15-second sample for <business>, attached. Want four like it every month? You pay only after you approve your first full video.
 >
-> We make short ad videos for businesses like yours and set up Shwari, an AI team that answers on WhatsApp and Instagram from your price list, takes the booking and sends the invoice. You confirm every payment.
+> Every package also includes Shwari (ai.tryavora.space): a free website page for your business, plus AI agents that do the work. They answer customers on Instagram, Messenger, web chat and WhatsApp (once Meta approves your account), take bookings and send invoices. You confirm every payment yourself.
 >
-> I made a 15-second sample for <business>: <link>. Want four like it every month? You pay only after you approve your first full video.
->
-> <sender name>, <agency name>, <phone>
+> <sender>, Shwari, <phone>
+> <postal address (US: required)>
 > Reply "no" and I will not email again.
 
-Follow-up 1: one new useful thing (an idea for their ad). Follow-up 2: close politely. Never fake a reply thread ("Re:") or urgency.
+**Variant B, online brands** (store read from their own site; never claim they run ads):
+Subject: a 15-second motion ad for <business>
+
+> Hi there,
+>
+> I came across <business> and <product> (<price>) on your site. I made a 15-second motion ad for it, attached.
+>
+> Want four like it every month? You pay only after you approve your first full video.
+>
+> Every package also includes Shwari (ai.tryavora.space): a free website page for your business, plus AI agents that do the work. They answer customers on Instagram, Messenger, web chat and WhatsApp (once Meta approves your account), take orders and bookings, and send invoices. You confirm every payment yourself.
+>
+> <sender>, Shwari
+> <postal address (US: required)>
+> Reply "no" and I will not email again.
+
+**Follow-up 1** (3 to 4 days later, same thread, never "Re:" faked): one new useful idea for their ad or page, then: "Shwari at ai.tryavora.space gives you a free website page and agents that answer your messages and send invoices. I can set it up with you in about 20 minutes." **Follow-up 2** (a week later): close politely, offer to send the second sample. Never fake urgency.
+
+## Closing and onboarding
+
+A yes is not a close until the client is live on Shwari. When someone says yes:
+1. Send the first full video within the delivery promise, and agree the monthly price in writing (Kenya KES 15,000, US USD 299, UK GBP 229; founding price rule above).
+2. **Onboard on Shwari at https://ai.tryavora.space** (the official address; never another domain): the client signs up with their own email, then talks to Shwari, the manager agent, to set up the business from plain language. Add the catalogue (products or services with prices), turn on the agents, connect channels (Instagram, Facebook Page, Telegram and web chat now; WhatsApp after Meta approves), set the invoice letterhead, and invite their team.
+3. Their free website page goes live at ai.tryavora.space/b/<their-name>: check it with them and link it from their ads and bio.
+4. Tell them plainly: a new business is reviewed before its agents answer customers; a person on their side confirms every payment.
+5. Book a 15-minute check after one week.
+Log it in shwaricloser: event `won`, then `onboard` when sign-up starts (stage Onboarding), then `live` when their agents are answering (stage Live on Shwari).
 
 ## Data rules (Kenya)
 
