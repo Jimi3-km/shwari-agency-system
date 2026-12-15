@@ -8,3 +8,4 @@
 - UK: email limited companies and LLPs only. US: include a postal address and an opt-out. Kenya: include an opt-out and honour it the same day.
 - Use only what the business published itself. Never guess an email address.
 - Sample videos go only to the business they were made for. No case studies without written permission.
+- Every first email and follow-up says the videos are made to the client's liking: they can ask for changes to the product, wording, voice or look before they pay. Never promise unlimited revisions or a result.

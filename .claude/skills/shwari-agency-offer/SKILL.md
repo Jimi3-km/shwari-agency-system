@@ -72,7 +72,7 @@ Follow `SOP.md` in this folder: four agents (scout, researcher, ad-maker, packag
 
 ## Email
 
-Every first email carries the whole offer: the sample video, four videos a month, and Shwari (ai.tryavora.space) with its two selling points: **a free website page for the business** and **AI agents that do the work** (answer customers, take orders and bookings, send invoices). A person confirms every payment. WhatsApp needs Meta approval. No price in a first email. Plain text, under 130 words, one attached sample (or one link), opt-out line.
+Every first email carries the whole offer: the sample video, four videos a month, and Shwari (ai.tryavora.space) with its two selling points: **a free website page for the business** and **AI agents that do the work** (answer customers, take orders and bookings, send invoices). A person confirms every payment. WhatsApp needs Meta approval. No price in a first email. The email must say the videos are made to the client's liking (they can ask for changes to the product, wording, voice or look before they pay); promise no unlimited revisions. Plain text, under 150 words, one attached sample (or one link), opt-out line.
 
 **Variant A, local services** (ad seen live):
 Subject: your <offer> ad
@@ -81,7 +81,7 @@ Subject: your <offer> ad
 >
 > I saw your ad for <specific offer> on <platform> on <date>. It asks people to <action>. Who answers those messages after hours?
 >
-> I made a 15-second sample for <business>, attached. Want four like it every month? You pay only after you approve your first full video.
+> I made a 15-second sample for <business>, attached. Want four like it every month? You pay only after you approve your first full video. The videos are made to your liking: tell me the product, wording, voice or look you would change and I will adjust it before you pay.
 >
 > Every package also includes Shwari (ai.tryavora.space): a free website page for your business, plus AI agents that do the work. They answer customers on Instagram, Messenger, web chat and WhatsApp (once Meta approves your account), take bookings and send invoices. You confirm every payment yourself.
 >
@@ -96,7 +96,7 @@ Subject: a 15-second motion ad for <business>
 >
 > I came across <business> and <product> (<price>) on your site. I made a 15-second motion ad for it, attached.
 >
-> Want four like it every month? You pay only after you approve your first full video.
+> Want four like it every month? You pay only after you approve your first full video. The videos are made to your liking: tell me the product, wording, voice or look you would change and I will adjust it before you pay.
 >
 > Every package also includes Shwari (ai.tryavora.space): a free website page for your business, plus AI agents that do the work. They answer customers on Instagram, Messenger, web chat and WhatsApp (once Meta approves your account), take orders and bookings, and send invoices. You confirm every payment yourself.
 >
@@ -104,7 +104,7 @@ Subject: a 15-second motion ad for <business>
 > <postal address (US: required)>
 > Reply "no" and I will not email again.
 
-**Follow-up 1** (3 to 4 days later, same thread, never "Re:" faked): one new useful idea for their ad or page, then: "Shwari at ai.tryavora.space gives you a free website page and agents that answer your messages and send invoices. I can set it up with you in about 20 minutes." **Follow-up 2** (a week later): close politely, offer to send the second sample. Never fake urgency.
+**Follow-up 1** (3 to 4 days later, same thread, never "Re:" faked): one new useful idea for their ad or page, then: "Shwari at ai.tryavora.space gives you a free website page and agents that answer your messages and send invoices. I can set it up with you in about 20 minutes. The videos are made to your liking: they can ask for changes before paying." **Follow-up 2** (a week later): close politely, offer to send the second sample. Never fake urgency.
 
 ## Closing and onboarding
 
