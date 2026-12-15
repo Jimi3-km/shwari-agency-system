@@ -9,6 +9,8 @@ SOC = os.path.join(ID, "social")
 # path (under social/), intended w, h, what it is for
 EXPECT = [
     ("instagram/profile-1080.png", 1080, 1080, "Instagram profile photo (shown as a circle; platform shrinks it)"),
+    ("instagram/profile-with-name-indigo-1080.png", 1080, 1080, "Instagram profile: icon with the small name \"Shwari Agents\" (indigo)"),
+    ("instagram/profile-with-name-paper-1080.png", 1080, 1080, "Instagram profile: bubble icon with the small name (paper)"),
     ("instagram/post-1080x1350.png", 1080, 1350, "Instagram feed post, 4:5"),
     ("instagram/story-1080x1920.png", 1080, 1920, "Instagram and Facebook story, 9:16 (250 px kept clear top and bottom)"),
     ("facebook/profile-720.png", 720, 720, "Facebook profile photo (circle)"),

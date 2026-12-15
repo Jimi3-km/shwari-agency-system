@@ -354,5 +354,28 @@ zones_html = (
 page("test-cover-safe-zones", 1580, 2030, f'<div style="padding:40px;background:{PAPER};color:{INK}">{zones_html}</div>',
      out=os.path.join(TEST, "test-cover-safe-zones.png"))
 
+
+# ---------- 7. Instagram profile with the name ------------------------------
+# Icon kept at the same size as the plain avatar and moved up to make room; the name sits low but inside the circle crop.
+name_d, name_w = text_outline(F600, "Shwari Agents", 96, 540, 842, tracking=0.012, anchor="middle")
+ig_mono = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" style="display:block">'
+           f'<rect width="1080" height="1080" fill="{INDIGO}"/>'
+           f'<g transform="translate(540 455) scale(7.6) translate(-50 -44)">{s_group(PAPER, LIME)}</g>'
+           f'<path d="{name_d}" fill="{PAPER}"/></svg>')
+name_d2, _ = text_outline(F600, "Shwari Agents", 96, 540, 884, tracking=0.012, anchor="middle")
+ig_bubble = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" style="display:block">'
+             f'<rect width="1080" height="1080" fill="{PAPER}"/>'
+             f'<g transform="translate(540 440) scale(6.4) translate(-50 -51)">{bubble(INDIGO, PAPER, LIME)}</g>'
+             f'<path d="{name_d2}" fill="{INK}"/></svg>')
+page("instagram-profile-name-indigo", 1080, 1080, ig_mono, out=os.path.join(SOC, "instagram", "profile-with-name-indigo-1080.png"))
+page("instagram-profile-name-paper", 1080, 1080, ig_bubble, out=os.path.join(SOC, "instagram", "profile-with-name-paper-1080.png"))
+ig_imgs = [("Indigo", os.path.join(SOC, "instagram", "profile-with-name-indigo-1080.png")),
+           ("Paper", os.path.join(SOC, "instagram", "profile-with-name-paper-1080.png"))]
+rowi = lambda bg, fg, px: "".join(
+    f'<div style="text-align:center;color:{fg};font-size:13px"><img src="{rel(pp)}" style="width:{px}px;height:{px}px;display:block;margin:0 auto 8px;border-radius:50%"> {n} {px}px</div>' for n, pp in ig_imgs)
+igt = (f'<div style="width:1500px;padding:36px;background:{PAPER};color:{INK}"><div style="display:flex;gap:40px;align-items:flex-end">{rowi(PAPER, MUTED, 320)}{rowi(PAPER, MUTED, 110)}{rowi(PAPER, MUTED, 64)}{rowi(PAPER, MUTED, 40)}</div>'
+       f'<div style="background:{INK};margin-top:26px;padding:26px;border-radius:12px;display:flex;gap:40px;align-items:flex-end">{rowi(INK, SUB_D, 110)}{rowi(INK, SUB_D, 64)}</div></div>')
+page("test-instagram-name", 1500, 640, igt, out=os.path.join(TEST, "test-instagram-name.png"))
+
 write(os.path.join(HERE, "manifest.json"), json.dumps(manifest, indent=1))
 print("html pages:", len(manifest))
