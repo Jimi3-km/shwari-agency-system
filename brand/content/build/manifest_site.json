@@ -1,0 +1,32 @@
+[
+ {
+  "html": "html_site/setup-call.html",
+  "out": "../website/setup-call.jpg",
+  "w": 1200,
+  "h": 833
+ },
+ {
+  "html": "html_site/ads-that-get-answered.html",
+  "out": "../website/ads-that-get-answered.jpg",
+  "w": 1200,
+  "h": 833
+ },
+ {
+  "html": "html_site/free-sample-ad.html",
+  "out": "../website/free-sample-ad.jpg",
+  "w": 1200,
+  "h": 833
+ },
+ {
+  "html": "html_site/shwari-only.html",
+  "out": "../website/shwari-only.jpg",
+  "w": 1200,
+  "h": 833
+ },
+ {
+  "html": "html_site/hero.html",
+  "out": "../website/hero.jpg",
+  "w": 2400,
+  "h": 900
+ }
+]
